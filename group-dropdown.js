@@ -103,6 +103,9 @@ const VERSION = "0.0.0";
           /* dense: the tile after an open nested list fills the gap beside its group */
           .rows {
             min-height: 0;
+            /* a little space under the last row, so the next card reads as outside the group;
+               inside the sliding part, so it opens and closes with the tiles */
+            padding-block-end: 8px;
             display: grid; grid-auto-flow: row dense; gap: var(--row-gap, 8px);
             grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
           }

@@ -64,8 +64,8 @@ test("the list is full width under the row, and pushes down only what's below", 
   expect(allBefore.y - (tileBefore.y + tileBefore.height)).toBe(8);
 
   await open(page, LIVING);
-  // One 56px row of two, and the grid's 8px
-  await expect.poll(async () => (await box(tile(page, ALL))).y - allBefore.y).toBe(64);
+  // One 56px row of two, 8px under it, and the grid's 8px
+  await expect.poll(async () => (await box(tile(page, ALL))).y - allBefore.y).toBe(72);
   expect(await box(tile(page, LIVING))).toEqual(tileBefore);
   expect(await box(neighbour)).toEqual(neighbourBefore);
   const opened = await box(list(page, LIVING));
@@ -74,6 +74,24 @@ test("the list is full width under the row, and pushes down only what's below", 
 
   await caret(page, LIVING).tap();
   await expect.poll(async () => (await box(tile(page, ALL))).y).toBe(allBefore.y);
+});
+
+test("an open list ends 8px below its last tile, nested lists too", async ({ page }) => {
+  await open(page, ALL);
+  await list(page, ALL).locator("group-dropdown-tile button").first().click();
+  const nested = list(page, ALL).locator("group-dropdown-list").first();
+  await expect(nested).toBeVisible();
+  for (const el of [list(page, ALL), nested]) {
+    await expect
+      .poll(() =>
+        el.evaluate((el) => {
+          const tiles = [...el.shadowRoot.querySelector(".rows").children];
+          const last = Math.max(...tiles.map((t) => t.getBoundingClientRect().bottom));
+          return Math.round(el.getBoundingClientRect().bottom - last);
+        }),
+      )
+      .toBe(8);
+  }
 });
 
 test("columns sets how many tiles are side by side, 2 by default", async ({ page }) => {
@@ -222,13 +240,13 @@ const frames = (page, entity, again) =>
 
 for (const entity of [LIVING, ALL]) {
   test(`a list slides and fades both ways (${entity})`, async ({ page }) => {
-    const midway = (seen) => seen.filter(([h, o]) => h > 0 && h < 56 && o > 0 && o < 1);
+    const midway = (seen) => seen.filter(([h, o]) => h > 0 && h < 64 && o > 0 && o < 1);
     const heights = (seen) => seen.map(([h]) => h);
     const gaps = (seen) => seen.filter(([h, , tiles]) => tiles < h);
     const opening = await frames(page, entity);
     expect(midway(opening).length).toBeGreaterThan(3);
     expect(heights(opening)).toEqual(heights(opening).sort((a, b) => a - b));
-    expect(opening.at(-1)).toEqual([56, 1, 56]);
+    expect(opening.at(-1)).toEqual([64, 1, 64]);
     expect(gaps(opening)).toEqual([]);
     const closing = await frames(page, entity);
     expect(midway(closing).length).toBeGreaterThan(3);
@@ -265,7 +283,7 @@ test("a half-open list can't be scrolled, so its tiles don't shift", async ({ pa
 
 test("tapping midway turns the animation around without a jump", async ({ page }) => {
   const seen = (await frames(page, LIVING, true)).map(([h]) => h);
-  expect(Math.max(...seen)).toBeLessThan(56);
+  expect(Math.max(...seen)).toBeLessThan(64);
   expect(seen.at(-1)).toBe(0);
 });
 

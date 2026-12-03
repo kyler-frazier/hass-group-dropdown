@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Changed
+
+- An open list ends 8px below its last tile, so the next card reads as separate.
+
 ## [0.2.2] - 2026-11-25
 
 ### Changed

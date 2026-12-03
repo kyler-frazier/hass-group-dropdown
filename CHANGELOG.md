@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-03
+
 ### Changed
 
 - An open list ends 8px below its last tile, so the next card reads as separate.
@@ -43,7 +45,8 @@ All notable changes to this project are documented here. The format is based on
 - `group-dropdown-tile`, a tile with a caret, and `group-dropdown-list`, the list of the group's
   members it opens.
 
-[Unreleased]: https://github.com/kyler-frazier/hass-group-dropdown/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/kyler-frazier/hass-group-dropdown/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/kyler-frazier/hass-group-dropdown/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/kyler-frazier/hass-group-dropdown/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/kyler-frazier/hass-group-dropdown/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/kyler-frazier/hass-group-dropdown/compare/v0.1.0...v0.2.0

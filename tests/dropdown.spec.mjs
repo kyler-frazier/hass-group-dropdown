@@ -94,6 +94,16 @@ test("an open list ends 8px below its last tile, nested lists too", async ({ pag
   }
 });
 
+test("a closed list takes no space, the 8px under it included", async ({ page }) => {
+  await open(page, LIVING);
+  const height = await list(page, LIVING).evaluate((el) => {
+    el._animation.pause();
+    el._animation.currentTime = 0;
+    return el.offsetHeight;
+  });
+  expect(height).toBe(0);
+});
+
 test("columns sets how many tiles are side by side, 2 by default", async ({ page }) => {
   await open(page, LIVING);
   const boxes = () => Promise.all([0, 1].map((i) => rows(list(page, LIVING)).nth(i).boundingBox()));

@@ -100,11 +100,11 @@ const VERSION = "0.0.0";
             overflow: clip; /* hidden can be scrolled, e.g. by focusing a tile */
           }
           :host([hidden]) { display: none; }
+          .slide { min-height: 0; }
           /* dense: the tile after an open nested list fills the gap beside its group */
           .rows {
-            min-height: 0;
-            /* a little space under the last row, so the next card reads as outside the group;
-               inside the sliding part, so it opens and closes with the tiles */
+            /* a little space under the last row, so the next card reads as outside the group.
+               Here, not on .slide: padding on the sliding item would keep 8px of it at 0fr */
             padding-block-end: 8px;
             display: grid; grid-auto-flow: row dense; gap: var(--row-gap, 8px);
             grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
@@ -112,7 +112,7 @@ const VERSION = "0.0.0";
           .rows > :not(group-dropdown-list) { min-height: 56px; }
           .rows > group-dropdown-list { grid-column: 1 / -1; }
         </style>
-        <div class="rows"></div>`;
+        <div class="slide"><div class="rows"></div></div>`;
       this._rows = this.shadowRoot.querySelector(".rows");
       // Grid rows rather than height: Home Assistant shows the card around this one a moment later,
       // so there's no height to measure yet
